@@ -1,0 +1,26 @@
+# Node dependencies and generated files
+node_modules/
+*.log
+coverage/
+.cache/
+tmp/
+
+# Local environment files; keep the safe configuration template
+.env
+.env.*
+!.env.example
+
+# SQL Server database files and backups
+*.bak
+*.mdf
+*.ldf
+
+# Local Python grader dependencies
+.python-deps/
+__pycache__/
+*.pyc
+.venv/
+
+# Operating system files
+.DS_Store
+Thumbs.db
