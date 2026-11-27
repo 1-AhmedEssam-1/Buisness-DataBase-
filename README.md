@@ -1,54 +1,57 @@
-# Local Delivery Marketplace
+﻿# Dashly — Local Delivery Marketplace
 
-Team 135's Milestone 3 application will use Node.js, Express, EJS, and SQL Server.
+Team 135’s Milestone 3 app uses Express, EJS and SQL Server. The first design version includes a colorful landing page, access screens, and customer, admin, business partner and rider workspaces.
 
-This repository currently contains a folder skeleton and empty application files. No routes, database connection, authentication, or page implementation has been written. Dependencies and start scripts have not been configured, so the website is not runnable yet.
+## Run the application
 
-## Folder responsibilities
+Start the application with the existing SQL connection:
 
-| Folder or file | Purpose |
+```powershell
+node src/server.js
+```
+
+Open http://localhost:3000. Dependencies must already be installed; on a new machine use `npm install` and configure `.env` from `.env.example`.
+
+## What is ready
+
+- Customer: overview, businesses, menus, favorites, addresses, saved cards, cart, checkout, orders and order tracking.
+- Admin: overview, business management, approvals, team, vouchers, governance, zones and reports.
+- Partner: overview, business profile, products and performance.
+- Rider: overview, active deliveries, history and performance.
+- Shared navigation, role switching, search/filter controls, dialogs, notifications, responsive styles and original SVG illustrations.
+
+The screens use clearly marked sample data. Form submissions, payment confirmation, approval and delivery actions are browser previews. They do not create accounts, place orders, save records or run SQL procedures. Preview routes are public and do not provide authentication. Client changes may reset on refresh.
+
+## Where to edit
+
+| Location | Responsibility |
 | --- | --- |
-| `src/app.js` | Future Express application setup. |
-| `src/server.js` | Future application startup and shutdown. |
-| `src/config/` | Environment settings and a shared SQL Server connection pool. |
-| `src/middleware/` | Authentication, role authorization, and error handling. |
-| `src/modules/` | Backend routes, controllers, repositories, and validation grouped by role. |
-| `src/views/` | EJS pages, shared navigation, and error pages. |
-| `src/utils/` | Mapping database return codes to helpful messages. |
-| `public/` | Browser-accessible CSS, JavaScript, and images. |
-| `database/provided/` | Official Milestone 3 database and seed scripts from CMS. |
-| `database/helpers/` | Optional additional SQL helpers written by the team. |
-| `tests/` | Future integration tests and the manual testing checklist. |
-| `docs/requirements.md` | Requirements, page ownership, and database-object mapping. |
-| `Testing/` | Existing Milestone 2 grader files; separate from website tests. |
+| `src/routes/preview.js` | Preview URLs and rendering |
+| `src/ui/pages.js` | Page titles and page types |
+| `src/ui/data.js` | Sample records and sidebar navigation |
+| `src/ui/icons.js` | Shared SVG icons |
+| `src/views/home.ejs` | Landing page |
+| `src/views/auth/access.ejs` | Login and registration design |
+| `src/views/workspace.ejs` | Shared sidebar and page shell |
+| `src/views/customer/content.ejs` | Customer screens |
+| `src/views/admin/content.ejs` | Admin screens |
+| `src/views/partner/content.ejs` | Partner screens |
+| `src/views/rider/content.ejs` | Rider screens |
+| `src/views/shared/` | Cards, reports, charts and reusable pieces |
+| `src/views/shared/styles.ejs` | Shared CSS inside the `<style>` section rendered on every page |
+| `public/js/ui.js` | Local preview interactions |
+| `public/images/` | Local vector illustrations |
+| `src/modules/` | Backend placeholders for the next integration stage |
+| `src/config/` | SQL configuration and connection pool |
 
-## Module responsibilities
+Run route and asset checks with:
 
-Each module has four empty files:
+```powershell
+node --test tests/integration/pages.test.js
+```
 
-- Routes map URLs and forms to controller actions.
-- Controllers coordinate validation, signed-in identity, database calls, and page responses.
-- Repositories call the matching SQL procedures, functions, views, and helpers using parameters.
-- Validation checks form inputs before calling the database.
+## Database integration next
 
-Modules are `auth`, `admin`, `partner`, `rider`, and `customer`.
+The official script remains unchanged in `database/provided/MS3_Database_Solution.sql`. The current configuration uses Windows Authentication and `LocalDeliveryMarketplace_Team_00`. The official seed file is still needed; sample UI records are separate from SQL data.
 
-## Implementation rules
-
-- Use the official Milestone 3 database script and seed data from CMS. These have not been supplied in this skeleton; do not assume the old Milestone 2 test database includes the required page helpers.
-- Keep business rules in the supplied SQL objects. Do not reimplement checkout, refunds, or other database operations in Express.
-- Store signed-in identity on the server. Check role and ownership for protected operations.
-- Never put credentials, environment files, or server source in `public/`.
-- Translate database return codes into useful messages; do not display raw SQL errors.
-- Use confirmations for cancellation, suspension, blacklisting, and address deletion.
-- Display only the last four card digits.
-
-## Configuration and next steps
-
-1. Obtain the official database script and seed data, and place them in `database/provided/`.
-2. Copy `.env.example` to `.env` and fill in local values when implementing configuration. Decide which SQL Server authentication method the team will use.
-3. Select and install dependencies, then configure package scripts. `package-lock.json` should be generated by npm and committed; an empty lockfile has not been created.
-4. Implement the shared database connection, login/session handling, navigation, and messages.
-5. Build and test one complete feature, then use that pattern for the remaining modules.
-
-The optional helpers script should be created only if additional SQL helpers are needed. Empty supplied-database files have deliberately not been created, so they cannot be mistaken for real scripts.
+Next implement server sessions, role authorization and parameterized calls to the official SQL objects, starting with login and one complete role flow. Keep business rules in SQL and display helpful return-code messages. Never expose `.env`, server code or full card details through public files.

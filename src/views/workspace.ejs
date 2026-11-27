@@ -1,0 +1,90 @@
+<%- include('shared/head') %>
+    <div class="workspace role-<%= role %>">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand"><%- include('shared/brand') %><button class="icon-button mobile-only"
+                        data-menu-close aria-label="Close navigation"><%- icons('close') %></button></div>
+            <div class="space-label"><span class="avatar small-avatar">
+                    <%= person.initials %>
+                </span>
+                <div><strong>
+                        <%= person.role %> space
+                    </strong><small>Your little corner of Dashly</small></div>
+            </div>
+            <nav class="side-nav" aria-label="<%= person.role %> navigation">
+                <% navigation.forEach(([group,items])=>{ %><p class="nav-label">
+                        <%= group %>
+                    </p>
+                    <% items.forEach(([key,label,icon])=>{ %><a class="nav-item <%= page===key?'active':'' %>"
+                            href="<%= base %><%= key==='home'?'':'/'+key %>" <%-
+                            page===key?'aria-current="page"':'' %>><%- icons(icon) %><span><%= label %></span><% if(key==='cart'){ %><span class="nav-count" data-cart-count>3</span>
+                            <% } %>
+                                <% if(key==='approvals' ){ %><span class="nav-count">2</span>
+                                    <% } %>
+                        </a>
+                        <% }) %>
+                            <% }) %>
+            </nav>
+            <div class="sidebar-bottom">
+                <div class="sidebar-promo"><span class="promo-spark">✳</span><strong>A little local.<br>A lot of
+                        good.</strong>
+                    <p>
+                        <%= person.caption %>
+                    </p><a href="/" class="text-link">Meet Dashly <%- icons('chevron') %></a>
+                </div><a class="nav-item" href="/"><%- icons('logout') %><span>Exit preview</span></a>
+            </div>
+        </aside>
+        <div class="sidebar-overlay" data-menu-close></div>
+        <div class="workspace-main">
+            <header class="workspace-header">
+                <div class="header-left"><button class="icon-button mobile-only" data-menu-open
+                        aria-label="Open navigation"><%- icons('menu') %></button><span class="breadcrumb">Your space
+                        <span>/</span> <strong>
+                            <%= page==='home' ?'Overview':title.replace(/\.$/,'') %>
+                        </strong></span></div>
+                <div class="header-actions">
+                    <details class="role-switch">
+                        <summary><span class="preview-dot"></span> Preview: <%= role %> <%- icons('down') %></summary>
+                        <div class="role-switch-menu">
+                            <% Object.keys(data.people).forEach(r=>{ %><a href="/preview/<%= r %>">
+                                    <%= data.people[r].role %>
+                                </a>
+                                <% }) %>
+                        </div>
+                    </details><button class="icon-button notification"
+                        data-toast="You’re all caught up. Notifications are a design preview."
+                        aria-label="View notifications"><%- icons('bell') %><span></span></button><span class="avatar">
+                        <%= person.initials %>
+                    </span>
+                </div>
+            </header>
+            <main class="workspace-content" id="main">
+                <div class="preview-banner"><%- icons('spark') %><span><strong>Design preview</strong> · Sample records
+                            and local interactions. Database actions aren’t connected yet.</span><a
+                            href="/login?role=<%= role %>">View sign-in</a></div>
+                <div class="page-heading">
+                    <div><span class="eyebrow">
+                            <%= eyebrow %>
+                        </span>
+                        <h1>
+                            <%= title %>
+                        </h1>
+                        <p>
+                            <%= subtitle %>
+                        </p>
+                    </div>
+                    <% if(role==='customer' ){ %><a href="<%= base %>/addresses" class="delivery-location"><span
+                                class="icon-tile small mint"><%- icons('pin') %></span><span><small>Delivering
+                                    to</small><strong>Home, Maadi <%- icons('down') %></strong></span></a>
+                        <% } else { %>
+                            <div class="date-chip"><%- icons('clock') %>
+                                    <%= new
+                                        Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})
+                                        %>
+                            </div>
+                            <% } %>
+                </div><%- include('shared/content', { kind }) %>
+                    <footer class="workspace-footer"><span>Made for the little things that matter.</span><span>Dashly ·
+                            Team 135 <span class="coral-text">✳</span></span></footer>
+            </main>
+        </div>
+    </div><%- include('shared/footer') %>

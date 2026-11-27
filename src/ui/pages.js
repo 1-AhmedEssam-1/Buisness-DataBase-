@@ -1,0 +1,40 @@
+const pages = {
+  customer: {
+    home: ["A good day starts local.", "YOUR NEIGHBORHOOD, ON DEMAND", "Your favorites, fresh finds, and everyday essentials. All a little closer.", "customer-home"],
+    businesses: ["Find your next favorite.", "EXPLORE YOUR NEIGHBORHOOD", "Great food. Everyday care. All from the places around you.", "businesses"],
+    favorites: ["The ones you love.", "SAVED FOR A GOOD DAY", "Your neighborhood favorites, together in one happy place.", "favorites"],
+    addresses: ["Where’s home today?", "YOUR DELIVERY ADDRESSES", "Choose an active address to see what’s available in your neighborhood.", "addresses"],
+    cards: ["A smoother checkout.", "YOUR SAVED CARDS", "Your payment details, neatly in one place. Only the last four digits are shown.", "cards"],
+    cart: ["Something good is in your bag.", "YOUR CART", "A little comfort. A little flavor. One happy delivery.", "cart"],
+    checkout: ["Almost at your doorstep.", "THE FINISHING TOUCHES", "Review every detail before confirming your delivery.", "checkout"],
+    orders: ["Good things, on their way.", "YOUR ORDER HISTORY", "Follow your deliveries, revisit a favorite, or leave a little love.", "orders"],
+    "order-details": ["Your lunch is making moves.", "ORDER DH-1028", "Two local businesses. One order. Here’s how everything is coming along.", "order-details"],
+    "business-details": ["Koshary El Tahrir", "A NEIGHBORHOOD CLASSIC", "Egyptian comfort food, freshly prepared and always full of heart.", "business-details"],
+  },
+  admin: {
+    home: ["A thriving neighborhood.", "YOUR PLATFORM AT A GLANCE", "A clear view of the people, places, and deliveries that make it happen.", "admin-home"],
+    businesses: ["Local businesses, big potential.", "BUSINESS DIRECTORY", "Keep an eye on every partner, from first hello to neighborhood favorite.", "admin-businesses"],
+    approvals: ["Meet the next local favorites.", "PARTNER APPROVALS", "Review new businesses and help something good get started.", "approvals"],
+    admins: ["Good work takes a team.", "ADMIN TEAM", "Manage administrators and connect zone admins with their neighborhoods.", "admins"],
+    vouchers: ["Give a little delight.", "VOUCHERS & REWARDS", "Create a reason to come back. Manage customer vouchers in one place.", "vouchers"],
+    blacklist: ["A safer space for everyone.", "CUSTOMER GOVERNANCE", "Review account restrictions and protect the people on your platform.", "blacklist"],
+    zones: ["Every neighborhood matters.", "DELIVERY ZONES", "Manage service areas and their delivery fees.", "zones"],
+    analytics: ["See the bigger picture.", "ZONE INSIGHTS", "Compare activity, delivery speed, and commission across your neighborhoods.", "report"],
+    revenue: ["A little growth, every day.", "DAILY REVENUE", "Understand where the day’s revenue comes from, business by business.", "report"],
+    riders: ["The people who make it happen.", "RIDER LEADERBOARD", "Celebrate great deliveries and see who needs a little support.", "report"],
+    market: ["What the neighborhood loves.", "MARKET INSIGHTS", "Discover top-selling products and the businesses customers keep coming back to.", "report"],
+  },
+  partner: {
+    home: ["Your next chapter looks bright.", "BUSINESS OVERVIEW", "Your products, your customers, and a little momentum for the day ahead.", "partner-home"],
+    business: ["Make a great first impression.", "YOUR BUSINESS PROFILE", "Keep your details fresh so customers know exactly what to expect.", "business-profile"],
+    products: ["Made by you. Loved by locals.", "YOUR PRODUCT CATALOG", "Manage products, availability, and little offers that make someone’s day.", "products"],
+    performance: ["Good things are growing.", "BUSINESS PERFORMANCE", "See what’s selling and listen to what your customers are saying.", "report"],
+  },
+  rider: {
+    home: ["Ready for a good run?", "YOUR RIDER SPACE", "Your next stop, your daily progress, and everything you need on the road.", "rider-home"],
+    deliveries: ["Every stop, a little happiness.", "ACTIVE DELIVERIES", "Your pickup and delivery details, right where you need them.", "deliveries"],
+    history: ["Look how far you’ve come.", "DELIVERY HISTORY", "Your completed journeys and delivery details, all in one place.", "delivery-history"],
+    performance: ["Every mile adds up.", "YOUR EARNINGS & RATINGS", "Track your earnings and the little moments your customers appreciated.", "report"],
+  },
+};
+module.exports = pages;

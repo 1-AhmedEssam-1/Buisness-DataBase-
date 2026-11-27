@@ -1,0 +1,23 @@
+<article class="business-card" data-category="<%= business.category %>"
+    data-search="<%= business.name %> <%= business.category %>"><a
+        href="/preview/customer/business-details?business=<%= business.id %>"
+        class="business-art <%= business.color %>"><img src="/images/dish-<%= business.art %>.svg"
+            alt="Illustrated <%= business.category %> favorites" loading="lazy"><span class="offer-label">
+            <%= business.tag %>
+        </span></a><button class="favorite-button business-favorite" data-favorite
+        aria-label="Save <%= business.name %>" aria-pressed="false"><%- icons('heart') %></button>
+    <div class="business-info">
+        <div class="business-title">
+            <h3><a href="/preview/customer/business-details?business=<%= business.id %>">
+                    <%= business.name %>
+                </a></h3><span class="rating"><%- icons('star') %>
+                    <%= business.rating %></span>
+        </div>
+        <p>
+            <%= business.subtitle %>
+        </p>
+        <div class="business-meta"><span><%- icons('clock') %>
+                    <%= business.time %></span><span><%- icons('bike') %> EGP <%= business.fee %></span><span
+                class="badge badge-green">Open now</span></div>
+    </div>
+</article>

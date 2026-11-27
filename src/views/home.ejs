@@ -1,0 +1,134 @@
+<%- include('shared/head') %>
+    <div class="landing">
+        <header class="landing-nav container"><%- include('shared/brand') %>
+                <nav class="landing-links" aria-label="Main navigation"><a href="#discover">Discover</a><a
+                        href="#how-it-works">How it works</a><a href="/login?role=partner">For businesses</a></nav>
+                <div class="nav-actions"><a class="text-link" href="/login">Log in</a><a
+                        class="button button-dark small" href="/register">Join the neighborhood</a></div>
+        </header>
+        <main id="main">
+            <section class="landing-hero container">
+                <div class="hero-copy">
+                    <div class="pill pill-white"><span class="tiny-spark"><%- icons('spark') %></span> A little local. A
+                        lot to love.</div>
+                    <h1>Your neighborhood.<br>Your favorites.<br><span class="coral-text">At your doorstep.</span><span
+                            class="headline-spark">✳</span></h1>
+                    <p>The food you crave. The care you need. Discover the lovely little places around you, delivered
+                        with a little extra heart.</p>
+                    <form class="location-search" action="/preview/customer/businesses"><span class="location-icon"><%-
+                                icons('pin') %></span>
+                        <div><label for="neighborhood">Where should we deliver?</label><select id="neighborhood"
+                                name="zone">
+                                <option>Maadi, Cairo</option>
+                                <option>Zamalek, Cairo</option>
+                                <option>New Cairo</option>
+                                <option>Heliopolis</option>
+                            </select></div><button class="button button-primary" type="submit">Find my
+                            favorites</button>
+                    </form>
+                    <div class="hero-trust">
+                        <div class="avatar-stack"><span>AS</span><span>LM</span><span>NH</span><span>+</span></div>
+                        <div>
+                            <div class="stars">★★★★★</div><span>Loved by your local community</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-art" aria-label="Illustrated pizza, koshary and everyday essentials">
+                    <div class="hero-orbit orbit-one"></div>
+                    <div class="hero-orbit orbit-two"></div><span class="art-spark spark-a">✳</span><span
+                        class="art-spark spark-b">✦</span>
+                    <div class="floating-label float-top"><span class="icon-tile mint"><%- icons('leaf') %></span>
+                        <div><strong>Local tastes better.</strong><small>Good things, closer to you.</small></div>
+                    </div>
+                    <div class="hero-food food-back"><img src="/images/dish-bowl.svg" alt="Illustrated koshary bowl">
+                    </div>
+                    <div class="hero-food food-front"><img src="/images/dish-pizza.svg"
+                            alt="Illustrated fresh basil pizza"></div>
+                    <div class="hero-bag"><img src="/images/dish-care.svg" alt="Illustrated bag of care essentials">
+                    </div>
+                    <div class="floating-label float-bottom"><span class="icon-tile coral"><%- icons('bike') %></span>
+                        <div><strong>Happiness is on its way.</strong><small>Your next favorite is nearby.</small></div>
+                        <span class="check-circle"><%- icons('check') %></span>
+                    </div>
+                    <div class="handwritten">from around the corner<br>to your front door</div>
+                </div>
+            </section>
+            <div class="community-strip"><span><%- icons('store') %> Your local businesses</span><span><%- icons('leaf')
+                        %> Freshly made favorites</span><span><%- icons('shield') %> A little peace of
+                        mind</span><span><%- icons('heart') %> Delivered with care</span></div>
+            <section class="container discovery" id="discover">
+                <div class="section-heading">
+                    <div><span class="eyebrow">WHAT ARE YOU IN THE MOOD FOR?</span>
+                        <h2>A whole neighborhood of good.</h2>
+                    </div><a class="text-link" href="/preview/customer/businesses">Explore the neighborhood <%-
+                            icons('chevron') %></a>
+                </div>
+                <div class="category-feature-grid">
+                    <% [{name:'Comfort food',desc:'Big flavors. Familiar favorites.',art:'bowl',color:'peach',category:'Egyptian'},{name:'A slice of happy',desc:'Fresh out of the oven.',art:'pizza',color:'lavender',category:'Pizza'},{name:'A sweeter moment',desc:'You deserve a little treat.',art:'dessert',color:'pink',category:'Desserts'},{name:'Everyday care',desc:'Essentials, without the extra trip.',art:'care',color:'mint',category:'Pharmacy'}].forEach(item=>{ %><a
+                            href="/preview/customer/businesses?category=<%= item.category %>"
+                            class="category-feature <%= item.color %>"><img src="/images/dish-<%= item.art %>.svg"
+                                alt="">
+                            <h3>
+                                <%= item.name %>
+                            </h3>
+                            <p>
+                                <%= item.desc %>
+                            </p><span class="round-link"><%- icons('chevron') %></span>
+                        </a>
+                        <% }) %>
+                </div>
+            </section>
+            <section class="container how-section" id="how-it-works">
+                <div class="how-intro"><span class="eyebrow">LESS EFFORT. MORE ENJOYMENT.</span>
+                    <h2>Good days are<br>just a few taps away.</h2>
+                    <p>From the first craving to the last bite, we keep things simple.</p><a href="/preview/customer"
+                        class="button button-primary">Take a look around</a>
+                </div>
+                <div class="how-steps">
+                    <article><span class="icon-tile lavender"><%- icons('pin') %></span>
+                        <div>
+                            <h3>Make yourself local.</h3>
+                            <p>Choose your address and find the places delivering to your neighborhood.</p>
+                        </div>
+                    </article>
+                    <article><span class="icon-tile peach"><%- icons('bag') %></span>
+                        <div>
+                            <h3>Fill your bag with good.</h3>
+                            <p>Pick a favorite, discover something new, and see every cost before checkout.</p>
+                        </div>
+                    </article>
+                    <article><span class="icon-tile mint"><%- icons('bike') %></span>
+                        <div>
+                            <h3>We’ll take it from here.</h3>
+                            <p>Follow each delivery and enjoy a little more time for the things you love.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+            <section class="container role-section"><span class="eyebrow">A PLACE FOR EVERYONE</span>
+                <h2>One neighborhood. Many possibilities.</h2>
+                <div class="role-grid">
+                    <% [{role:'customer',icon:'bag',title:'Find your favorites',text:'Shop local and make everyday easier.'},{role:'partner',icon:'store',title:'Grow your business',text:'Bring what you do best to more doorsteps.'},{role:'rider',icon:'bike',title:'Keep things moving',text:'Deliver a little happiness around town.'},{role:'admin',icon:'grid',title:'Bring it all together',text:'A clear view of a thriving community.'}].forEach(item=>{ %><a class="role-card"
+                            href="/preview/<%= item.role %>"><span
+                                class="icon-tile <%= item.role==='partner'?'peach':item.role==='rider'?'mint':'lavender' %>"><%-
+                                    icons(item.icon) %></span>
+                            <h3>
+                                <%= item.title %>
+                            </h3>
+                            <p>
+                                <%= item.text %>
+                            </p><span class="text-link">Preview <%= item.role %> space <%- icons('chevron') %></span>
+                        </a>
+                        <% }) %>
+                </div>
+                <p class="preview-note">First-look design preview. Dashboard records are sample data; no purchases or
+                    account changes are made.</p>
+            </section>
+        </main>
+        <footer class="landing-footer container"><%- include('shared/brand') %><span>A little local goes a long
+                    way.</span>
+                <div><a href="/login?role=partner">Partners</a><a href="/login?role=rider">Riders</a><a
+                        href="/login?role=admin">Admin</a></div><small>© <%= new Date().getFullYear() %> Dashly · Team
+                        135</small></footer>
+    </div>
+    <%- include('shared/footer') %>
