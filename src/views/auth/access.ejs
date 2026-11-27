@@ -1,1 +1,81 @@
-<%- include('../shared/head') %><main class="auth-layout" id="main"><section class="auth-story"><%- include('../shared/brand') %><div class="auth-story-content"><span class="pill pill-white">YOUR NEIGHBORHOOD IS WAITING</span><h1>Good things<br>start with<br><span>a little hello.</span></h1><p>Fresh favorites. Friendly faces. Everyday essentials.<br>Welcome to your little corner of Dashly.</p><img src="/images/dish-bowl.svg" alt="A colorful bowl of koshary"><div class="auth-sticker"><%- icons('heart') %><strong>Made local.<br>Delivered with love.</strong></div></div><small>One community. So many possibilities.</small></section><section class="auth-form-area"><a href="/" class="back-link">Back to Dashly</a><div class="auth-form-wrap"><span class="eyebrow"><%= register?'JOIN THE NEIGHBORHOOD':'NICE TO SEE YOU AGAIN' %></span><h2><%= title %><span class="coral-text">.</span></h2><p><%= register?'A few details and you’re one of the locals.':'Your favorites are right where you left them.' %></p><div class="role-tabs" aria-label="Account type"><% ['customer','partner','rider',...(!register?['admin']:[])].forEach(item=>{ %><a class="<%= role===item?'active':'' %>" href="/<%= register?'register':'login' %>?role=<%= item %>"><%= item[0].toUpperCase()+item.slice(1) %></a><% }) %></div><form class="stack-form" data-access-form data-role="<%= role %>"><% if(register){ %><div class="form-grid"><label>First name<input required name="firstName" autocomplete="given-name" placeholder="Ahmed"></label><label>Last name<input required name="lastName" autocomplete="family-name" placeholder="Salem"></label></div><label>Email address<input required name="email" type="email" autocomplete="email" placeholder="you@example.com"></label><label>Phone number<input required name="phone" inputmode="numeric" pattern="[0-9]{11}" maxlength="11" placeholder="11-digit phone number"></label><% } %><label>Username<input required name="username" autocomplete="username" placeholder="Your username"></label><label>Password<div class="password-wrap"><input required name="password" type="password" autocomplete="<%= register?'new-password':'current-password' %>" placeholder="Your password"><button type="button" data-toggle-password aria-label="Show password">Show</button></div></label><% if(register&&role==='rider'){ %><div class="form-grid"><label>Vehicle type<select required><option value="">Choose vehicle</option><option>Motorcycle</option><option>Bicycle</option><option>Car</option></select></label><label>Delivery zone<select required><option>Maadi</option><option>Zamalek</option><option>New Cairo</option></select></label><label>Plate number<input required placeholder="Plate number"></label><label>License number<input required placeholder="License number"></label></div><% } %><div class="auth-preview-callout"><%- icons('spark') %><span>Design preview only. Enter sample details to explore; no account is created or authenticated.</span></div><button class="button button-primary full" type="submit"><%= register?'Preview your new space':'Explore your space' %></button></form><p class="auth-switch"><%= register?'Already part of the neighborhood?':'New around here?' %> <a href="/<%= register?'login':'register' %>?role=<%= role==='admin'?'customer':role %>"><%= register?'Log in':'Join us' %></a></p></div><div class="auth-bottom"><%- icons('shield') %> Thoughtfully built for your neighborhood.</div></section></main><%- include('../shared/footer') %>
+<%- include('../shared/head') %>
+    <main class="auth-layout" id="main">
+        <section class="auth-story"><%- include('../shared/brand') %>
+                <div class="auth-story-content"><span class="pill pill-white">YOUR NEIGHBORHOOD IS WAITING</span>
+                    <h1>Good things<br>start with<br><span>a little hello.</span></h1>
+                    <p>Fresh favorites. Friendly faces. Everyday essentials.<br>Welcome to your little corner of Dashly.
+                    </p><img src="/images/dish-bowl.svg" alt="A colorful bowl of koshary">
+                    <div class="auth-sticker"><%- icons('heart') %><strong>Made local.<br>Delivered with love.</strong>
+                    </div>
+                </div><small>One community. So many possibilities.</small></section>
+        <section class="auth-form-area"><a href="/" class="back-link">Back to Dashly</a>
+            <div class="auth-form-wrap"><span class="eyebrow">
+                    <%= register?'JOIN THE NEIGHBORHOOD':'NICE TO SEE YOU AGAIN' %>
+                </span>
+                <h2>
+                    <%= title %><span class="coral-text">.</span>
+                </h2>
+                <p>
+                    <%= register ? 'A few details and you’re one of the locals.'
+                        : 'Your favorites are right where you left them.' %>
+                </p>
+                <div class="role-tabs" aria-label="Account type">
+                    <% ['customer','partner','rider',...(!register?['admin']:[])].forEach(item=>{ %><a
+                            class="<%= role===item?'active':'' %>"
+                            href="/<%= register?'register':'login' %>?role=<%= item %>">
+                            <%= item[0].toUpperCase()+item.slice(1) %>
+                        </a>
+                        <% }) %>
+                </div>
+                <form class="stack-form" method="POST" action="/<%= register ? 'register' : 'login' %>">
+                    <% if (typeof error !=="undefined" && error) { %>
+                        <p role="alert" style="color: #b42318;">
+                            <%= error %>
+                        </p>
+                        <% } %>
+                            <% if(register){ %>
+                                <label>Date of birth
+                                    <input name="dob" type="date" required>
+                                </label>
+                                <div class="form-grid"><label>First name<input required name="first_name"
+                                            autocomplete="given-name" placeholder="Ahmed"></label><label>Last name<input
+                                            required name="last_name" autocomplete="family-name"
+                                            placeholder="Salem"></label>
+                                </div><label>Email address<input required name="email" type="email" autocomplete="email"
+                                        placeholder="you@example.com"></label><label>Phone number<input required
+                                        name="phone" inputmode="numeric" pattern="[0-9]{11}" maxlength="11"
+                                        placeholder="11-digit phone number"></label>
+                                <% } %><label>Username<input required name="username" autocomplete="username"
+                                            placeholder="Your username"></label><label>Password<div
+                                            class="password-wrap"><input required name="password" type="password"
+                                                autocomplete="<%= register?'new-password':'current-password' %>"
+                                                placeholder="Your password"><button type="button" data-toggle-password
+                                                aria-label="Show password">Show</button></div></label>
+                                    <% if(register&&role==='rider' ){ %>
+                                        <div class="form-grid"><label>Vehicle type<select required>
+                                                    <option value="">Choose vehicle</option>
+                                                    <option>Motorcycle</option>
+                                                    <option>Bicycle</option>
+                                                    <option>Car</option>
+                                                </select></label><label>Delivery zone<select required>
+                                                    <option>Maadi</option>
+                                                    <option>Zamalek</option>
+                                                    <option>New Cairo</option>
+                                                </select></label><label>Plate number<input required
+                                                    placeholder="Plate number"></label><label>License number<input
+                                                    required placeholder="License number"></label></div>
+                                        <% } %>
+                                            <button class="button button-primary full" type="submit">
+                                                <%= register ? 'Create account' : 'Log in' %>
+                                            </button>
+                </form>
+                <p class="auth-switch">
+                    <%= register?'Already part of the neighborhood?':'New around here?' %> <a
+                            href="/<%= register?'login':'register' %>?role=<%= role==='admin'?'customer':role %>">
+                            <%= register?'Log in':'Join us' %>
+                        </a>
+                </p>
+            </div>
+            <div class="auth-bottom"><%- icons('shield') %> Thoughtfully built for your neighborhood.</div>
+        </section>
+    </main><%- include('../shared/footer') %>

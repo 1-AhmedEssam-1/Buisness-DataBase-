@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer account</title>
+  <style>
+    body { font-family: Arial; background: #f5f1ff; padding: 30px; }
+    main { max-width: 440px; margin: auto; background: white;
+      padding: 30px; border-radius: 20px; }
+    label { display: block; margin: 15px 0; }
+    input { display: block; box-sizing: border-box; width: 100%;
+      padding: 12px; margin-top: 6px; }
+    button { background: #6945df; color: white; padding: 12px 24px;
+      border: 0; border-radius: 8px; cursor: pointer; }
+    .error { color: #b42318; }
+  </style>
+</head>
+<body>
+<main>
+  <h1><%= mode === "login" ? "Customer login" : "Create account" %></h1>
+
+  <% if (error) { %>
+    <p class="error" role="alert"><%= error %></p>
+  <% } %>
+
+  <form method="POST" action="/<%= mode %>">
+    <% if (mode === "register") { %>
+      <label>First name<input name="first_name" maxlength="30" required></label>
+      <label>Last name<input name="last_name" maxlength="30" required></label>
+      <label>Email<input name="email" type="email" maxlength="100" required></label>
+      <label>Phone<input name="phone" pattern="[0-9]{11}" maxlength="11" required></label>
+      <label>Date of birth<input name="dob" type="date" required></label>
+    <% } %>
+
+    <label>Username<input name="username" maxlength="30" required></label>
+    <label>Password<input name="password" type="password" maxlength="30" required></label>
+
+    <button type="submit"><%= mode === "login" ? "Log in" : "Register" %></button>
+  </form>
+
+  <p>
+    <a href="/login">Login</a> ·
+    <a href="/register">Register</a> ·
+    <a href="/">Home</a>
+  </p>
+</main>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My addresses</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 24px;
+      background: #f5f3fc;
+      color: #29243d;
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      padding: 18px 24px;
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 8px 30px #33235b08;
+    }
+
+    nav a {
+      color: #7047eb;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: #f16b50;
+    }
+
+    h1 {
+      margin: 35px 0 8px;
+      font-size: clamp(30px, 5vw, 44px);
+      letter-spacing: -1.5px;
+    }
+
+    h2 {
+      margin: 0 0 20px;
+      font-size: 22px;
+      letter-spacing: -0.5px;
+    }
+
+    section,
+    article {
+      position: relative;
+      margin: 24px 0;
+      padding: 30px;
+      background: white;
+      border: 1px solid #ece7f6;
+      border-radius: 24px;
+      box-shadow: 0 10px 35px #33235b06;
+    }
+
+    section {
+      background: linear-gradient(120deg, #eee7ff, #fff0e9);
+      border: none;
+    }
+
+    article {
+      border-left: 6px solid #a98af4;
+    }
+
+    article:nth-of-type(even) {
+      border-left-color: #62c7ac;
+    }
+
+    article form,
+    section form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    input,
+    select {
+      min-height: 48px;
+      padding: 12px 16px;
+      border: 1px solid #ded7ec;
+      border-radius: 12px;
+      background: #fff;
+      color: #29243d;
+      font: inherit;
+    }
+
+    input {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    input:focus,
+    select:focus {
+      outline: 3px solid #7047eb24;
+      border-color: #7047eb;
+    }
+
+    button {
+      min-height: 46px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 12px;
+      background: #7047eb;
+      color: white;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      background: #5934cb;
+    }
+
+    form[action$="/active"] button {
+      background: #dcf6ed;
+      color: #207359;
+    }
+
+    form[action$="/delete"] button {
+      background: #fff0ec;
+      color: #c14c35;
+    }
+
+    form[action="/logout"] {
+      margin: 30px 0;
+    }
+
+    form[action="/logout"] button {
+      background: #29243d;
+    }
+
+    .notice {
+      color: #6040bb;
+      font-weight: 600;
+    }
+
+    .notice:empty {
+      display: none;
+    }
+
+    .notice:not(:empty) {
+      padding: 14px 20px;
+      background: #ebe3ff;
+      border-radius: 12px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 20px 14px;
+      }
+
+      section,
+      article {
+        padding: 22px;
+      }
+
+      input,
+      select,
+      article form button,
+      section form button {
+        width: 100%;
+        min-width: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <nav>
+      <a href="/customer/addresses">Addresses</a> ·
+      <a href="/customer/cards">Cards</a>
+    </nav>
+
+    <h1>My addresses</h1>
+    <p class="notice" role="status">
+      <%= notice %>
+    </p>
+
+    <section>
+      <h2>Add address</h2>
+      <form method="POST" action="/customer/addresses">
+        <input name="description" placeholder="Address" maxlength="150" required>
+        <select name="zone_id" required>
+          <% zones.forEach(zone=> { %>
+            <option value="<%= zone.zone_id %>">
+              <%= zone.zone_name %>
+            </option>
+            <% }) %>
+        </select>
+        <button>Add</button>
+      </form>
+    </section>
+
+    <% if (!addresses.length) { %>
+      <p>You have no saved addresses.</p>
+      <% } %>
+
+        <% addresses.forEach(address=> { %>
+          <article>
+            <h2>
+              <%= address.zone_name %>
+                <%= address.is_active ? "— Active" : "" %>
+            </h2>
+
+            <form method="POST" action="/customer/addresses/<%= address.address_id %>/update">
+              <input name="description" value="<%= address.description %>" maxlength="150" required>
+
+              <select name="zone_id" required>
+                <% zones.forEach(zone=> { %>
+                  <option value="<%= zone.zone_id %>" <%=zone.zone_id===address.zone_id ? "selected" : "" %>>
+                    <%= zone.zone_name %>
+                  </option>
+                  <% }) %>
+              </select>
+
+              <button>Save changes</button>
+            </form>
+
+            <% if (!address.is_active) { %>
+              <form method="POST" action="/customer/addresses/<%= address.address_id %>/active">
+                <button>Make active</button>
+              </form>
+              <% } %>
+
+                <form method="POST" action="/customer/addresses/<%= address.address_id %>/delete"
+                  onsubmit="return confirm('Delete this address?')">
+                  <button>Delete</button>
+                </form>
+          </article>
+          <% }) %>
+
+            <form method="POST" action="/logout"><button>Logout</button></form>
+  </main>
+</body>
+
+</html>
