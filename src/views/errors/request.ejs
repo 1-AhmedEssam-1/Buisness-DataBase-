@@ -1,0 +1,4 @@
+<%- include('../shared/head') %>
+<style>.request-error{max-width:620px;margin:10vh auto;padding:38px;border-radius:24px;background:white;border:1px solid #e9e3f4}.request-error h1{margin:18px 0;font-size:32px}.request-error p{margin-bottom:24px}</style>
+<main class="request-error" id="main"><span class="icon-tile peach"><%- icons('shield') %></span><h1><%= title %></h1><p role="alert"><%= message %></p><a class="button button-primary" href="<%= back %>">Back to your space</a></main>
+<%- include('../shared/footer') %>

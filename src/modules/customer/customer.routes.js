@@ -2,10 +2,16 @@ const express = require("express");
 const repository = require("./customer.repository");
 const requireLogin = require("../../middleware/authentication");
 const requireRole = require("../../middleware/authorization");
-
+const renderCustomer = require("../../ui/render-customer");
 const router = express.Router();
 
 router.use(requireLogin, requireRole("customer"));
+router.use((req, res, next) => {
+  if (req.method === 'POST' && (!req.body._csrf || req.body._csrf !== req.session.csrf)) {
+    return res.status(403).send('Your form expired. Refresh this page and try again.');
+  }
+  next();
+});
 
 function positiveInteger(value) {
   const number = Number(value);
@@ -32,20 +38,30 @@ function validAddress(body) {
     positiveInteger(body.zone_id)
   );
 }
-
 async function renderAddresses(req, res, notice = "") {
-  const addresses = await repository.getAddresses(req.session.user.id);
+  const addresses = await repository.getAddresses(
+    req.session.user.id
+  );
+
   const zones = await repository.getZones();
 
-  res.render("customer/account-addresses", { addresses, zones, notice });
+  return renderCustomer(req, res, "addresses", {
+    addresses,
+    zones,
+    notice
+  });
 }
 
 async function renderCards(req, res, notice = "") {
-  const cards = await repository.getCards(req.session.user.id);
+  const cards = await repository.getCards(
+    req.session.user.id
+  );
 
-  res.render("customer/account-cards", { cards, notice });
+  return renderCustomer(req, res, "cards", {
+    cards,
+    notice
+  });
 }
-
 router.get("/addresses", async (req, res, next) => {
   try {
     await renderAddresses(req, res);

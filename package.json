@@ -11,7 +11,7 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "test": "node --test tests/integration/pages.test.js"
+    "test": "node --test tests/integration/pages.test.js tests/integration/live.test.js"
   },
   "author": "",
   "license": "ISC",

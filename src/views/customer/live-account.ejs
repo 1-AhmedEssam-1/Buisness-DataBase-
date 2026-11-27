@@ -1,0 +1,576 @@
+<style>
+  .account-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 28px;
+    margin-bottom: 26px;
+    border-radius: 24px;
+    background: linear-gradient(120deg, #eee6ff, #fff0e8);
+  }
+
+  .account-intro h2 {
+    margin-bottom: 8px;
+  }
+
+  .account-intro p {
+    max-width: 520px;
+  }
+
+  .account-intro-symbol {
+    display: grid;
+    place-items: center;
+    width: 82px;
+    height: 82px;
+    flex-shrink: 0;
+    border-radius: 26px;
+    background: #ffffffb8;
+    color: #7047eb;
+    transform: rotate(-8deg);
+  }
+
+  .account-intro-symbol .icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .account-notice {
+    padding: 15px 20px;
+    margin-bottom: 24px;
+    border-radius: 14px;
+    background: #eee7ff;
+    color: #5633ac;
+    font-weight: 600;
+  }
+
+  .account-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.85fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .account-list {
+    display: grid;
+    gap: 20px;
+  }
+
+  .account-card {
+    overflow: hidden;
+    border: 1px solid #e9e3f4;
+    border-radius: 22px;
+    background: white;
+  }
+
+  .account-card.is-active {
+    border: 2px solid #9472eb;
+  }
+
+  .account-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 23px;
+    background: #f7f4ff;
+  }
+
+  .account-card:nth-child(even) .account-card-top {
+    background: #eefaf5;
+  }
+
+  .account-card-title {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  }
+
+  .account-card-title h2 {
+    font-size: 19px;
+    letter-spacing: -0.5px;
+  }
+
+  .account-card-title small {
+    color: #777086;
+  }
+
+  .account-card-body {
+    padding: 23px;
+  }
+
+  .account-fields {
+    display: grid;
+    gap: 16px;
+  }
+
+  .account-fields label {
+    display: grid;
+    gap: 7px;
+    color: #3c344e;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .account-fields input,
+  .account-fields select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #dfd7eb;
+    border-radius: 12px;
+    background: white;
+    color: #29243d;
+    font: inherit;
+    font-weight: 400;
+  }
+
+  .account-fields input:focus,
+  .account-fields select:focus {
+    outline: 3px solid #7047eb20;
+    border-color: #7047eb;
+  }
+
+  .account-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .account-actions form {
+    margin: 0;
+  }
+
+  .account-delete {
+    background: #fff0eb;
+    color: #b64830;
+  }
+
+  .account-activate {
+    background: #def6ed;
+    color: #226f55;
+  }
+
+  .account-form-panel {
+    padding: 26px;
+    border-radius: 22px;
+    background: white;
+    border: 1px solid #e9e3f4;
+  }
+
+  .account-form-panel h2 {
+    margin: 16px 0 8px;
+  }
+
+  .account-form-panel > p {
+    margin-bottom: 22px;
+    font-size: 14px;
+  }
+
+  .account-help {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 18px;
+    color: #7b728b;
+    font-size: 13px;
+  }
+
+  .account-help .icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .account-empty {
+    padding: 40px 26px;
+    border: 2px dashed #ded4ef;
+    border-radius: 22px;
+    text-align: center;
+    background: #ffffff8c;
+  }
+
+  .account-empty h2 {
+    margin: 14px 0 8px;
+  }
+
+  .saved-payment-card {
+    padding: 25px;
+    min-height: 190px;
+    border-radius: 22px;
+    color: white;
+    background: linear-gradient(130deg, #7955e8, #433080);
+  }
+
+  .saved-payment-card:nth-child(even) {
+    background: linear-gradient(130deg, #23866b, #195f59);
+  }
+
+  .payment-card-top,
+  .payment-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .payment-card-top {
+    opacity: 0.9;
+    font-weight: 600;
+  }
+
+  .payment-card-number {
+    margin: 24px 0;
+    font-size: 24px;
+    letter-spacing: 3px;
+  }
+
+  .payment-card-bottom small {
+    display: block;
+    color: #ffffffb8;
+    font-size: 12px;
+  }
+
+  .payment-card-bottom strong {
+    font-size: 14px;
+  }
+
+  @media (max-width: 1050px) {
+    .account-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .account-intro {
+      padding: 22px;
+    }
+
+    .account-intro-symbol {
+      display: none;
+    }
+
+    .account-card-top {
+      align-items: flex-start;
+    }
+
+    .account-card-top,
+    .account-card-body,
+    .account-form-panel {
+      padding: 20px;
+    }
+
+    .account-actions {
+      flex-direction: column;
+    }
+
+    .account-actions form,
+    .account-actions button {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.account-layout form[method="POST"]').forEach(form=>{const token=document.createElement('input');token.type='hidden';token.name='_csrf';token.value=<%- JSON.stringify(csrf) %>;form.appendChild(token);});});</script>
+<% if (notice) { %>
+  <div class="account-notice" role="status">
+    <%= notice %>
+  </div>
+<% } %>
+
+<% if (page === "addresses") { %>
+
+  <section class="account-intro">
+    <div>
+      <span class="eyebrow">A PLACE FOR EVERY LITTLE DELIVERY</span>
+      <h2>Your neighborhood starts here.</h2>
+      <p>
+        Save your favorite places and choose an active address
+        for your next order.
+      </p>
+    </div>
+
+    <span class="account-intro-symbol">
+      <%- icons("pin") %>
+    </span>
+  </section>
+
+  <div class="account-layout">
+    <div class="account-list">
+
+      <% if (!addresses.length) { %>
+        <section class="account-empty">
+          <span class="icon-tile lavender">
+            <%- icons("pin") %>
+          </span>
+
+          <h2>Where should we meet you?</h2>
+          <p>Add your first address to get started.</p>
+        </section>
+      <% } %>
+
+      <% addresses.forEach(address => { %>
+
+        <article class="account-card <%= address.is_active ? 'is-active' : '' %>">
+          <div class="account-card-top">
+            <div class="account-card-title">
+              <span class="icon-tile lavender">
+                <%- icons("pin") %>
+              </span>
+
+              <div>
+                <h2><%= address.zone_name %></h2>
+                <small>Address #<%= address.address_id %></small>
+              </div>
+            </div>
+
+            <% if (address.is_active) { %>
+              <span class="badge badge-purple">
+                Active address
+              </span>
+            <% } %>
+          </div>
+
+          <div class="account-card-body">
+            <form
+              method="POST"
+              action="/customer/addresses/<%= address.address_id %>/update"
+              class="account-fields"
+            >
+              <label>
+                Address details
+
+                <input
+                  name="description"
+                  value="<%= address.description %>"
+                  maxlength="150"
+                  required
+                >
+              </label>
+
+              <label>
+                Delivery zone
+
+                <select name="zone_id" required>
+                  <% zones.forEach(zone => { %>
+                    <option
+                      value="<%= zone.zone_id %>"
+                      <%= zone.zone_id === address.zone_id ? "selected" : "" %>
+                    >
+                      <%= zone.zone_name %>
+                    </option>
+                  <% }) %>
+                </select>
+              </label>
+
+              <button class="button button-primary" type="submit">
+                <%- icons("check") %>
+                Save changes
+              </button>
+            </form>
+
+            <div class="account-actions">
+              <% if (!address.is_active) { %>
+                <form
+                  method="POST"
+                  action="/customer/addresses/<%= address.address_id %>/active"
+                >
+                  <button
+                    class="button account-activate"
+                    type="submit"
+                  >
+                    <%- icons("pin") %>
+                    Make active
+                  </button>
+                </form>
+              <% } %>
+
+              <form
+                method="POST"
+                action="/customer/addresses/<%= address.address_id %>/delete"
+                onsubmit="return confirm('Delete this address?')"
+              >
+                <button class="button account-delete" type="submit">
+                  <%- icons("trash") %>
+                  Delete address
+                </button>
+              </form>
+            </div>
+          </div>
+        </article>
+
+      <% }) %>
+    </div>
+
+    <aside class="account-form-panel">
+      <span class="icon-tile peach">
+        <%- icons("plus") %>
+      </span>
+
+      <h2>A new little doorstep.</h2>
+      <p>Add another place for the things you love.</p>
+
+      <form
+        method="POST"
+        action="/customer/addresses"
+        class="account-fields"
+      >
+        <label>
+          Address details
+
+          <input
+            name="description"
+            placeholder="Street, building and apartment"
+            maxlength="150"
+            required
+          >
+        </label>
+
+        <label>
+          Delivery zone
+
+          <select name="zone_id" required>
+            <option value="">Choose your neighborhood</option>
+
+            <% zones.forEach(zone => { %>
+              <option value="<%= zone.zone_id %>">
+                <%= zone.zone_name %>
+              </option>
+            <% }) %>
+          </select>
+        </label>
+
+        <button
+          class="button button-primary full"
+          type="submit"
+          <%= !zones.length ? "disabled" : "" %>
+        >
+          <%- icons("plus") %>
+          Save address
+        </button>
+      </form>
+
+      <p class="account-help">
+        <%- icons("pin") %>
+        <span>Your new address becomes your active address.</span>
+      </p>
+    </aside>
+  </div>
+
+<% } else if (page === "cards") { %>
+
+  <section class="account-intro">
+    <div>
+      <span class="eyebrow">READY FOR YOUR NEXT FAVORITE</span>
+      <h2>A little less typing next time.</h2>
+      <p>Keep your cards together for a smoother checkout.</p>
+    </div>
+
+    <span class="account-intro-symbol">
+      <%- icons("card") %>
+    </span>
+  </section>
+
+  <div class="account-layout">
+    <div class="account-list">
+
+      <% if (!cards.length) { %>
+        <section class="account-empty">
+          <span class="icon-tile lavender">
+            <%- icons("card") %>
+          </span>
+
+          <h2>Your next checkout starts here.</h2>
+          <p>Add a card using the form alongside.</p>
+        </section>
+      <% } %>
+
+      <% cards.forEach(card => { %>
+
+        <article class="saved-payment-card">
+          <div class="payment-card-top">
+            <span>Dashly · Saved card</span>
+            <%- icons("card") %>
+          </div>
+
+          <div class="payment-card-number">
+            •••• •••• •••• <%= card.last_four_digits %>
+          </div>
+
+          <div class="payment-card-bottom">
+            <div>
+              <small>CARD HOLDER</small>
+              <strong><%= card.card_holder_name %></strong>
+            </div>
+          </div>
+        </article>
+
+      <% }) %>
+    </div>
+
+    <aside class="account-form-panel">
+      <span class="icon-tile mint">
+        <%- icons("card") %>
+      </span>
+
+      <h2>Keep a card handy.</h2>
+      <p>Add your card details below.</p>
+
+      <form
+        method="POST"
+        action="/customer/cards"
+        class="account-fields"
+      >
+        <label>
+          Card number
+
+          <input
+            name="card_no"
+            inputmode="numeric"
+            pattern="[0-9]{16}"
+            minlength="16"
+            maxlength="16"
+            placeholder="16-digit card number"
+            autocomplete="off"
+            required
+          >
+        </label>
+
+        <label>
+          Card holder
+
+          <input
+            name="card_holder_name"
+            maxlength="100"
+            placeholder="Name on the card"
+            required
+          >
+        </label>
+
+        <label>
+          Expiration date
+
+          <input
+            name="expiration_date"
+            type="date"
+            required
+          >
+        </label>
+
+        <button
+          class="button button-primary full"
+          type="submit"
+        >
+          <%- icons("plus") %>
+          Save card
+        </button>
+      </form>
+
+      <p class="account-help">
+        <%- icons("shield") %>
+        <span>Only the last four digits appear on this page.</span>
+      </p>
+    </aside>
+  </div>
+
+<% } %>

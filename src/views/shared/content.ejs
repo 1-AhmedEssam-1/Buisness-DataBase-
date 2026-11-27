@@ -1,1 +1,29 @@
-<% if(kind==='report'){ %><%- include('report') %><% } else if(role==='customer'){ %><%- include('../customer/content') %><% } else if(role==='admin'){ %><%- include('../admin/content') %><% } else if(role==='partner'){ %><%- include('../partner/content') %><% } else { %><%- include('../rider/content') %><% } %>
+<% if (typeof livePortal !== 'undefined' && livePortal) { %>
+
+  <% if(role==='customer' && !passwordPage){ %><%- include('../customer/shop') %><% } else { %><%- include('live-portal') %><% } %>
+
+<% } else if (typeof live !== "undefined" && live) { %>
+
+  <%- include("../customer/live-account") %>
+
+<% } else if (kind === "report") { %>
+
+  <%- include("report") %>
+
+<% } else if (role === "customer") { %>
+
+  <%- include("../customer/content") %>
+
+<% } else if (role === "admin") { %>
+
+  <%- include("../admin/content") %>
+
+<% } else if (role === "partner") { %>
+
+  <%- include("../partner/content") %>
+
+<% } else { %>
+
+  <%- include("../rider/content") %>
+
+<% } %>

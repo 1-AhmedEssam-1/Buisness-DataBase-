@@ -1,3 +1,5 @@
+require('dotenv').config();
+const { pool } = require('../../src/config/database');
 const { test, before, after } = require("node:test");
 const assert = require("node:assert/strict");
 const app = require("../../src/app");
@@ -6,12 +8,13 @@ let server;
 let base;
 
 before(async () => {
+  await pool.connect();
   server = await new Promise(resolve => {
     const listener = app.listen(0, "127.0.0.1", () => resolve(listener));
   });
   base = `http://127.0.0.1:${server.address().port}`;
 });
-after(async () => { await new Promise(resolve => server.close(resolve)); });
+after(async () => { if(server) await new Promise(resolve => server.close(resolve)); await pool.close(); });
 
 const routes = ["/", "/login", "/register", "/login?role=admin", "/register?role=rider",
   ...Object.entries(pages).flatMap(([role, entries]) => Object.keys(entries).map(page => `/preview/${role}${page === "home" ? "" : "/" + page}`))];

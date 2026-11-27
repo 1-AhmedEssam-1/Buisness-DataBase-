@@ -1,6 +1,6 @@
 ﻿# Dashly — Local Delivery Marketplace
 
-Team 135’s Milestone 3 app uses Express, EJS and SQL Server. The first design version includes a colorful landing page, access screens, and customer, admin, business partner and rider workspaces.
+Team 135’s Milestone 3 app uses Express, EJS and SQL Server. Customer, admin, partner and rider workspaces now read and update the real database, using the original Dashly layout and styles.
 
 ## Run the application
 
@@ -18,15 +18,23 @@ Open http://localhost:3000. Dependencies must already be installed; on a new mac
 - Admin: overview, business management, approvals, team, vouchers, governance, zones and reports.
 - Partner: overview, business profile, products and performance.
 - Rider: overview, active deliveries, history and performance.
-- Shared navigation, role switching, search/filter controls, dialogs, notifications, responsive styles and original SVG illustrations.
+- Shared navigation, search/filter controls, confirmations, responsive styles and original SVG illustrations.
+- Role sessions, record ownership checks, input validation, transaction handling and form tokens for live account actions.
+- Customer/partner/rider registration and password changes. Admin accounts are created by a super admin.
 
-The screens use clearly marked sample data. Form submissions, payment confirmation, approval and delivery actions are browser previews. They do not create accounts, place orders, save records or run SQL procedures. Preview routes are public and do not provide authentication. Client changes may reset on refresh.
+Open `/login` to use real features. Successful login opens `/customer`, `/partner`, `/rider` or `/admin`. Their forms call the official SQL procedures. Live reports display actual rows, not sample chart values. The original public `/preview/...` routes are retained as clearly labelled design demos; they do not change database records.
+
+Detailed file explanations and test scope are in [docs/implementation.md](docs/implementation.md).
 
 ## Where to edit
 
 | Location | Responsibility |
 | --- | --- |
 | `src/routes/preview.js` | Preview URLs and rendering |
+| `src/routes/live.js` | Protected real pages and action handling |
+| `src/modules/portal-data.js` | Account-scoped SQL reads for each page |
+| `src/modules/portal-actions.js` | Official procedure names, parameters and form definitions |
+| `src/modules/portal-security.js` | Input parsing and record ownership checks |
 | `src/ui/pages.js` | Page titles and page types |
 | `src/ui/data.js` | Sample records and sidebar navigation |
 | `src/ui/icons.js` | Shared SVG icons |
@@ -47,11 +55,11 @@ The screens use clearly marked sample data. Form submissions, payment confirmati
 Run route and asset checks with:
 
 ```powershell
-node --test tests/integration/pages.test.js
+node --test tests/integration/pages.test.js tests/integration/live.test.js
 ```
 
 ## Database integration next
 
-The official script remains unchanged in `database/provided/MS3_Database_Solution.sql`. The current configuration uses Windows Authentication and `LocalDeliveryMarketplace_Team_00`. The official seed file is still needed; sample UI records are separate from SQL data.
+The official script is in `database/provided/MS3_Database_Solution.sql`. The configuration uses Windows Authentication and `LocalDeliveryMarketplace_Team_00`; the supplied seed has been loaded. Do not rerun either database setup or seed against existing data.
 
-Next implement server sessions, role authorization and parameterized calls to the official SQL objects, starting with login and one complete role flow. Keep business rules in SQL and display helpful return-code messages. Never expose `.env`, server code or full card details through public files.
+The tests require this seeded local SQL Server. They render the pages, check access rejection, and create isolated temporary accounts/zone to exercise checkout, refund, reorder and delivery; test-owned records are removed afterward. Keep SQL Server running while testing.

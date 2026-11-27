@@ -1,0 +1,23 @@
+<% const products = section.records[0].product_id != null; %>
+<div class="<%= products ? 'product-grid' : 'business-grid' %>">
+<% section.records.forEach((record,index)=>{ const color=['peach','lavender','mint','pink'][index%4]; const art=record.business_type==='Pharmacy'?'care':/pizza/i.test(record.category||record.business_name||'')?'pizza':/dessert/i.test(record.category||'')?'dessert':'bowl'; %>
+  <article class="<%= products?'product-card':'business-card' %>">
+    <div class="<%= products?'product-art':'business-art' %> <%= color %>"><img src="/images/dish-<%= art %>.svg" alt="Neighborhood illustration" loading="lazy"></div>
+    <div class="<%= products?'product-info':'business-info' %>">
+      <small><%= record.business_name %></small><h3><%= products?record.product_name:record.business_name %></h3>
+      <p><%= record.description || record.category || record.zone_name || record.business_type || '' %></p>
+      <% if(products && record.final_price != null){ %><p class="price">EGP <%= record.final_price %></p><% } %>
+      <% if(record.status){ %><span class="badge badge-purple"><%= record.status %></span><% } %>
+      <div class="account-actions" style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px">
+        <% if(!products){ %><a class="button button-primary small" href="<%= base %>/business-details?business=<%= record.business_id %>">Explore</a><% } %>
+        <% const saved=shop && (products?shop.favorites.products:shop.favorites.businesses).includes(products?record.product_id:record.business_id); %>
+        <form method="POST" action="<%= base %>/actions/favorite" data-shop-favorite><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="return_to" value="<%= shop.returnTo %>"><input type="hidden" name="item_type" value="<%= products?'Product':'Business' %>"><input type="hidden" name="item_id" value="<%= products?record.product_id:record.business_id %>"><button class="button button-light small" aria-label="Toggle favorite" aria-pressed="<%= saved %>"><%- icons('heart') %> <span><%= saved?'Saved':'Favorite' %></span></button></form>
+        <% if(products && record.is_orderable!==0){ %>
+          <form method="POST" action="<%= base %>/actions/add-item" data-shop-add data-product-name="<%= record.product_name %>"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="return_to" value="<%= shop.returnTo %>"><input type="hidden" name="product_id" value="<%= record.product_id %>"><label class="sr-only" for="qty-<%= record.product_id %>-<%= section.title.replace(/\W/g,'') %>">Quantity for <%= record.product_name %></label><input class="shop-quantity" id="qty-<%= record.product_id %>-<%= section.title.replace(/\W/g,'') %>" type="number" name="quantity" value="1" min="1" max="10" required><button class="button button-primary small"><%- icons('plus') %> Add to cart</button><span class="shop-add-feedback" role="status"></span></form>
+        <% } else if(products){ %><span class="badge badge-neutral">Currently unavailable</span>
+        <% } %>
+      </div>
+    </div>
+  </article>
+<% }) %>
+</div>

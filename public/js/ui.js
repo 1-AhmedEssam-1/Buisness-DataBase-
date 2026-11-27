@@ -74,6 +74,15 @@ document.addEventListener("click", event => {
   if (target.hasAttribute("data-checkout-confirm")) openConfirmation("Preview this order? This will not place an order, charge a payment, deduct wallet funds, or use a real voucher.", true, () => { toast("Order confirmation preview complete. No order or payment was created."); });
   if (target.hasAttribute("data-report-filter")) toast("Date selection captured. These illustrative figures will update when SQL reports are connected.");
   if (target.hasAttribute("data-export")) exportTable();
+  if (target.hasAttribute('data-export-table') && target.tagName === 'BUTTON') {
+    const table = target.closest('.live-section')?.querySelector('table');
+    if (table) {
+      const safe = value => /^[=+@\-\t\r]/.test(value) ? `'${value}` : value;
+      const csv = [...table.rows].map(row => [...row.cells].map(cell => `"${safe(cell.textContent.trim()).replaceAll('"','""')}"`).join(',')).join('\r\n');
+      const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      const link = document.createElement('a'); link.href=url; link.download='dashly-report.csv'; link.click(); URL.revokeObjectURL(url);
+    }
+  }
   if (target.hasAttribute("data-sort")) { const grid = $(".filter-grid"); if (grid) [...grid.children].sort((a,b) => (a.dataset.search || "").localeCompare(b.dataset.search || "")).forEach(el => grid.append(el)); toast("Preview results sorted by name."); }
   if (target.hasAttribute("data-filter")) { $$("[data-filter]").forEach(button => { button.classList.toggle("active", button === target); button.setAttribute("aria-pressed", String(button === target)); }); applyFilters(); }
 });

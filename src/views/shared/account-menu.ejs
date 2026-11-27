@@ -1,0 +1,14 @@
+<style>
+ .account-menu{position:relative}.account-menu>summary{list-style:none;cursor:pointer;border:0}.account-menu>summary::-webkit-details-marker{display:none}.account-menu>summary:focus-visible{outline:3px solid #9472eb;outline-offset:4px}.account-popover{display:none;position:absolute;right:0;top:100%;padding-top:12px;width:min(320px,calc(100vw - 32px));z-index:60}.account-menu:hover .account-popover,.account-menu:focus-within .account-popover,.account-menu[open] .account-popover{display:block}.account-popover-inner{background:white;border:1px solid #e9e3f4;border-radius:20px;padding:23px;box-shadow:0 16px 45px #30224620}.account-popover h3{font-size:19px;margin-bottom:5px}.account-popover p{font-size:14px}.account-facts{display:grid;gap:13px;margin:20px 0}.account-facts div{display:flex;justify-content:space-between;gap:16px;font-size:14px}.account-facts dt{color:#786b86}.account-facts dd{margin:0;text-align:right;font-weight:600}.account-popover a{font-size:14px;color:#7047eb;font-weight:600;display:block;margin-top:12px}.account-signout{background:none;color:#b94732;font-size:14px;padding:12px 0 0;cursor:pointer}.header-bag{display:flex;align-items:center;gap:8px;background:#f1ebff;color:#7047eb;padding:9px 14px;border-radius:12px;font-size:14px;font-weight:700}.header-bag .icon{width:19px;height:19px}.cart-bump{animation:cart-bump .35s ease}@keyframes cart-bump{50%{transform:scale(1.18)}}
+</style>
+<details class="account-menu">
+ <summary class="avatar" aria-label="Open your account details"><%= person.initials %></summary>
+ <div class="account-popover"><div class="account-popover-inner">
+  <h3><%= typeof customerAccount!=='undefined' && customerAccount ? customerAccount.customer_name : person.name %></h3><p><%= person.role %> account</p>
+  <% if(typeof customerAccount!=='undefined' && customerAccount){ %>
+   <dl class="account-facts"><div><dt>Wallet</dt><dd>EGP <%= Number(customerAccount.wallet_balance).toFixed(2) %></dd></div><div><dt>Delivery area</dt><dd><%= customerAccount.active_zone || 'Choose an address' %></dd></div><div><dt>Address</dt><dd><%= customerAccount.active_address || 'No active address' %></dd></div><div><dt>Account</dt><dd><%= customerAccount.account_status %></dd></div></dl>
+   <a href="/customer/addresses">Manage addresses</a><a href="/customer/cards">Saved cards</a>
+  <% } %>
+  <a href="<%= base %>/password">Change password</a><form method="POST" action="/logout"><button class="account-signout">Sign out</button></form>
+ </div></div>
+</details>

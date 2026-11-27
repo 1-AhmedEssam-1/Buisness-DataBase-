@@ -1,0 +1,79 @@
+<style>
+  .live-welcome{padding:26px 30px;border-radius:22px;background:linear-gradient(115deg,#eee7ff,#ffede3);margin-bottom:25px;display:flex;align-items:center;justify-content:space-between;gap:20px}.live-welcome h2{margin-bottom:8px}.live-welcome .icon{width:42px;height:42px;color:#7047eb}.live-sections{display:grid;gap:24px}.live-section{min-width:0;padding:25px;border-radius:22px;background:white;border:1px solid #e9e3f4}.live-section h2{font-size:22px;margin-bottom:20px}.live-table-wrap{overflow:auto}.live-table{width:100%;border-collapse:collapse;font-size:14px}.live-table th{text-align:left;background:#f5f1fc;color:#665779;padding:14px;white-space:nowrap}.live-table td{padding:15px 14px;border-bottom:1px solid #efeaf5;vertical-align:top;min-width:100px}.live-table tr:last-child td{border-bottom:0}.live-table a{color:#7047eb;font-weight:700}.live-forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin-top:25px}.live-form{padding:25px;border:1px solid #e9e3f4;border-radius:22px;background:white;min-width:0}.live-form:nth-child(3n+2){background:#f0faf6}.live-form:nth-child(3n+3){background:#fff5f0}.live-form h2{font-size:20px;margin-bottom:20px}.live-form label{display:grid;gap:7px;margin-bottom:15px;font-size:14px;font-weight:600}.live-form input,.live-form select{width:100%;min-height:46px;border:1px solid #ded5ed;border-radius:11px;padding:10px 13px;font:inherit;background:white;color:#29243d}.live-form input:focus,.live-form select:focus{outline:3px solid #7047eb20;border-color:#7047eb}.live-notice{background:#e8ddff;color:#54309d;border-radius:14px;padding:16px 20px;margin-bottom:24px;font-weight:600}.live-filter{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-bottom:24px;background:#fff;padding:20px;border-radius:18px}.live-filter label{display:grid;gap:6px;font-size:14px}.live-filter input{padding:10px;border:1px solid #ded5ed;border-radius:9px;font:inherit}.live-empty{padding:30px;text-align:center;background:#faf8ff;border-radius:15px;color:#756981}.live-help{color:#7a6d8d;font-size:13px;margin-top:14px}.live-export{float:right;margin-bottom:12px}@media(max-width:650px){.live-section,.live-form{padding:18px}.live-forms{grid-template-columns:1fr}.live-welcome{padding:22px}.live-filter label{width:100%}}
+</style>
+<% const label = value => value.replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase()); %>
+<% const display = value => value == null ? '—' : value instanceof Date ? value.toLocaleString('en-GB') : typeof value === 'boolean' ? (value ? 'Yes' : 'No') : String(value); %>
+<% if (notice) { %><div class="live-notice" role="status"><%= notice %></div><% } %>
+<section class="live-welcome"><div><h2>Hello, <%= person.name %>.</h2><p>Your neighborhood, connected. Every record below comes from your account.</p></div><%- icons(role==='rider'?'bike':role==='partner'?'store':role==='admin'?'chart':'heart') %></section>
+
+<% if (passwordPage) { %>
+  <form class="live-form" method="POST" action="<%= base %>/password">
+    <h2>A fresh password.</h2><input type="hidden" name="_csrf" value="<%= csrf %>">
+    <label>Current password<input type="password" name="old_password" maxlength="30" autocomplete="current-password" required></label>
+    <label>New password<input type="password" name="new_password" maxlength="30" autocomplete="new-password" required></label>
+    <label>Repeat new password<input type="password" name="new_password_repeat" maxlength="30" autocomplete="new-password" required></label>
+    <button class="button button-primary">Save new password</button>
+  </form>
+<% } else { %>
+  <% if (page==='businesses' && role==='customer') { %>
+    <form class="live-filter" method="GET"><label>Find a business<input name="keyword" placeholder="Business name"></label><label>Product category nearby<input name="category" placeholder="Optional category"></label><button class="button button-primary">Search</button><a class="text-link" href="<%= base %>/businesses">Clear</a></form>
+  <% } %>
+  <% if (['performance','history','analytics','revenue','riders'].includes(page)) { %>
+    <form class="live-filter" method="GET"><label>From<input type="date" name="from_date" value="<%= dateRange.from %>"></label><label>To<input type="date" name="to_date" value="<%= dateRange.to %>"></label>
+      <% if(page==='revenue'){ %><label>Report date<input type="date" name="report_date" value="<%= dateRange.to %>"></label><% } %>
+      <% if(page==='analytics'){ %><label>Zone<select name="zone_id"><% selections.zone_id.forEach(z=>{ %><option value="<%= z.value %>"><%= z.label %></option><% }) %></select></label><% } %>
+      <button class="button button-primary">Update report</button>
+    </form>
+  <% } %>
+  <% if (role==='customer' && ['cart','checkout'].includes(page)) { %>
+    <form class="live-filter" method="GET"><label>Preview voucher discount<select name="voucher_id"><option value="">No voucher</option><% selections.voucher_id.forEach(v=>{ %><option value="<%= v.value %>"><%= v.label %></option><% }) %></select></label><button class="button button-light">Calculate total</button><p class="live-help">Select the same voucher in the Place order form to apply it at checkout.</p></form>
+  <% } %>
+  <div class="live-sections">
+  <% sections.forEach(section=>{ %>
+    <section class="live-section"><h2><%= section.title %></h2>
+    <% if(!section.records.length){ %><div class="live-empty">Nothing here yet. Your next little step starts below.</div>
+    <% } else if(role==='customer' && ['Businesses','Menu and products','Recommended for you','Recommended products','Favorite products','Favorite businesses','Search results','Nearby category matches'].includes(section.title)){ %>
+      <%- include('live-cards', { section }) %>
+    <% } else { %>
+      <button class="button button-light small live-export" type="button" data-export-table>Export CSV</button>
+      <div class="live-table-wrap"><table class="live-table"><thead><tr><% Object.keys(section.records[0]).forEach(key=>{ %><th><%= label(key) %></th><% }) %></tr></thead><tbody>
+        <% section.records.forEach(record=>{ %><tr><% Object.entries(record).forEach(([key,value])=>{ %><td>
+          <% if(role==='customer' && key==='business_id'){ %><a href="<%= base %>/business-details?business=<%= value %>">View business</a>
+          <% } else if(role==='customer' && key==='order_id'){ %><a href="<%= base %>/order-details?order=<%= value %>">Order #<%= value %></a>
+          <% } else if(key==='link_website' && /^https?:\/\//i.test(String(value))){ %><a href="<%= value %>" target="_blank" rel="noopener noreferrer">Website</a>
+          <% } else { %><%= display(value) %><% } %>
+        </td><% }) %></tr><% }) %>
+      </tbody></table></div>
+    <% } %></section>
+  <% }) %>
+  </div>
+  <div class="live-forms">
+  <% forms.forEach(form=>{ %>
+    <form class="live-form" method="POST" action="<%= base %>/actions/<%= form.key %>" <%- form.confirmation ? 'onsubmit="return confirm(\'Confirm this action?\')"' : '' %>>
+      <h2><%= form.title %></h2><input type="hidden" name="_csrf" value="<%= csrf %>">
+      <% form.fields.forEach(descriptor=>{ const [name,spec]=descriptor.split(':'); const optional=spec.endsWith('?'); const type=spec.replace(/\?$/,''); const choices=type.includes('|')?type.split('|'):null; %>
+        <label><%= label(name) %><%= optional?' (optional)':'' %>
+        <% if(choices || selections[name]){ %>
+          <select name="<%= name %>" <%= optional?'':'required' %>>
+            <option value=""><%= optional?'None / create new':'Choose an option' %></option>
+            <% (choices?choices.map(v=>({value:v,label:v})):selections[name]).forEach(option=>{ %><option value="<%= option.value %>"><%= option.label %></option><% }) %>
+          </select>
+        <% } else { const htmlType=type==='date'?'date':type==='time'?'time':type.startsWith('password')?'password':type==='email'?'email':['id','money','rating','quantity'].includes(type)?'number':'text'; %>
+          <input name="<%= name %>" type="<%= htmlType %>" <%= optional?'':'required' %>
+            <% if(type==='money'){ %>min="0" step="0.01"<% } %>
+            <% if(['id','rating','quantity'].includes(type)){ %>min="1" step="1"<% } %>
+            <% if(type==='rating'){ %>max="5"<% } %><% if(type==='quantity'){ %>max="10"<% } %>
+            <% if(type.startsWith('text')){ %>maxlength="<%= Number(type.replace('text','')) %>"<% } %>
+            <% if(type==='phone'){ %>pattern="[0-9]{11}" maxlength="11" inputmode="numeric"<% } %>
+            <% if(type.startsWith('password')){ %>maxlength="30" autocomplete="new-password"<% } %>
+          >
+        <% } %></label>
+      <% }) %>
+      <button class="button button-primary" type="submit"><%= form.title %></button>
+      <% if(form.key==='favorite'){ %><p class="live-help">Choose the matching item type and the business or product you want to save. Submit again to remove it.</p><% } %>
+      <% if(form.key==='product'){ %><p class="live-help">Leave Product empty to create a new product.</p><% } %>
+      <% if(form.key==='checkout'){ %><p class="live-help">Card requires a saved card. Wallet requires enough balance. The order uses your active address. SQL validates the voucher and final total.</p><% } %>
+    </form>
+  <% }) %>
+  </div>
+<% } %>

@@ -20,14 +20,18 @@
                         : 'Your favorites are right where you left them.' %>
                 </p>
                 <div class="role-tabs" aria-label="Account type">
-                    <% ['customer','partner','rider',...(!register?['admin']:[])].forEach(item=>{ %><a
-                            class="<%= role===item?'active':'' %>"
-                            href="/<%= register?'register':'login' %>?role=<%= item %>">
-                            <%= item[0].toUpperCase()+item.slice(1) %>
+                    <% (register ? ['customer','partner','rider'] : ['customer', 'partner' , 'rider' , 'admin' ] ).forEach(item=> { %>
+
+                        <a class="<%= role === item ? 'active' : '' %>"
+                            href="/<%= register ? 'register' : 'login' %>?role=<%= item %>">
+                            <%= item[0].toUpperCase() + item.slice(1) %>
                         </a>
+
                         <% }) %>
                 </div>
                 <form class="stack-form" method="POST" action="/<%= register ? 'register' : 'login' %>">
+                    <input type="hidden" name="role" value="<%= role %>">
+
                     <% if (typeof error !=="undefined" && error) { %>
                         <p role="alert" style="color: #b42318;">
                             <%= error %>
@@ -52,18 +56,17 @@
                                                 placeholder="Your password"><button type="button" data-toggle-password
                                                 aria-label="Show password">Show</button></div></label>
                                     <% if(register&&role==='rider' ){ %>
-                                        <div class="form-grid"><label>Vehicle type<select required>
+                                        <div class="form-grid"><label>Vehicle type<select name="vehicle_type" required>
                                                     <option value="">Choose vehicle</option>
                                                     <option>Motorcycle</option>
                                                     <option>Bicycle</option>
                                                     <option>Car</option>
-                                                </select></label><label>Delivery zone<select required>
-                                                    <option>Maadi</option>
-                                                    <option>Zamalek</option>
-                                                    <option>New Cairo</option>
+                                                </select></label><label>Delivery zone<select name="zone_id" required>
+                                                    <option value="">Choose your zone</option>
+                                                    <% zones.forEach(zone => { %><option value="<%= zone.zone_id %>"><%= zone.zone_name %></option><% }) %>
                                                 </select></label><label>Plate number<input required
-                                                    placeholder="Plate number"></label><label>License number<input
-                                                    required placeholder="License number"></label></div>
+                                                    name="plate_no" maxlength="15" placeholder="Plate number"></label><label>License number<input
+                                                    name="license_no" maxlength="20" required placeholder="License number"></label></div>
                                         <% } %>
                                             <button class="button button-primary full" type="submit">
                                                 <%= register ? 'Create account' : 'Log in' %>
