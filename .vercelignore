@@ -1,0 +1,11 @@
+.git
+.env
+.env.*
+node_modules
+tmp
+tests
+database
+*.pdf
+*.bak
+*.mdf
+*.ldf

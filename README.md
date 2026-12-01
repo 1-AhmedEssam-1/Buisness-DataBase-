@@ -12,6 +12,8 @@ node src/server.js
 
 Open http://localhost:3000. Dependencies must already be installed; on a new machine use `npm install` and configure `.env` from `.env.example`.
 
+For Vercel, follow [Vercel deployment](docs/vercel-deployment.md). The website runs on Vercel and uses Azure SQL for business data and persistent sessions. Local Windows Authentication remains available for marking. Credentials are configured in Vercel, not committed to Git.
+
 ## What is ready
 
 - Customer: overview, businesses, menus, favorites, addresses, saved cards, cart, checkout, orders and order tracking.

@@ -1,17 +1,17 @@
 require("dotenv").config();
 
 const app = require("./app");
-const { pool } = require("./config/database");
+const { connect } = require("./config/database");
 
 const PORT = process.env.PORT || 3000;
 
 
 async function startServer() {
     try {
-        await pool.connect();
+        await connect();
         console.log("Connected to SQL Server");
 
-        app.listen(PORT, () => {
+        app.listen(PORT, '0.0.0.0', () => {
             console.log(`Server running at http://localhost:${PORT}`);
         });
     } catch (error) {

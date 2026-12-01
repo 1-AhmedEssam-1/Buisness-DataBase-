@@ -11,7 +11,7 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "test": "node --test tests/integration/pages.test.js tests/integration/live.test.js"
+    "test": "node --test tests/deployment/health.test.js tests/integration/pages.test.js tests/integration/live.test.js"
   },
   "author": "",
   "license": "ISC",
@@ -20,8 +20,13 @@
     "ejs": "^7.0.2",
     "express": "^5.3.0",
     "express-session": "^1.19.0",
-    "msnodesqlv8": "^6.2.2",
     "mssql": "^12.8.1"
+  },
+  "optionalDependencies": {
+    "msnodesqlv8": "^6.2.2"
+  },
+  "engines": {
+    "node": "24.x"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
