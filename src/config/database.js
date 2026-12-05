@@ -1,4 +1,4 @@
-const cloud = process.env.DB_AUTH === 'sql' || process.env.VERCEL === '1';
+const cloud = process.env.DB_AUTH === 'sql';
 const sql = cloud ? require('mssql') : require('mssql/msnodesqlv8');
 
 const config = cloud ? {

@@ -24,7 +24,6 @@ __pycache__/
 # Operating system files
 .DS_Store
 Thumbs.db
-.vercel/
 
 # Downloaded deployment credentials and private keys
 *.publishsettings

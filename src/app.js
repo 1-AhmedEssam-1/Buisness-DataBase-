@@ -20,11 +20,11 @@ if (!process.env.SESSION_SECRET) {
   throw new Error("SESSION_SECRET is missing from .env");
 }
 
-const production = process.env.NODE_ENV === 'production' || process.env.VERCEL === '1';
+const production = process.env.NODE_ENV === 'production';
 const persistent = cloud || production || process.env.SESSION_STORE === 'sql';
 if (production) app.set('trust proxy', 1);
 
-// Vercel imports this file without starting server.js. Connect lazily before sessions/routes.
+// Connect lazily before sessions/routes that need the database.
 app.use(async (req, res, next) => {
   try {
     if (persistent || /^\/(login|register|logout|customer|partner|rider|admin)(\/|\?|$)/.test(req.path)) await connect();
