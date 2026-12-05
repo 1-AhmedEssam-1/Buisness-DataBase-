@@ -139,7 +139,10 @@ async function load(user, page, query = {}) {
     } else if (page === 'businesses') {
       await add('Business directory', 'SELECT v.* FROM dbo.allBusinessProfiles v JOIN Business b ON b.business_id=v.business_id WHERE @super=1 OR b.zone_id=@zone', scope);
       await add('Suspended businesses', 'SELECT v.* FROM dbo.h_SuspendedBusinesses v JOIN Business b ON b.business_id=v.business_id WHERE @super=1 OR b.zone_id=@zone', scope);
-    } else if (page === 'approvals') sections.push({ title: 'Pending businesses', records: businesses.filter(b => b.status === 'Pending') });
+    } else if (page === 'approvals') {
+      const pending = await add('Pending businesses', 'SELECT v.* FROM dbo.PendingBusinessApprovals v JOIN dbo.Business b ON b.business_id=v.business_id WHERE @super=1 OR b.zone_id=@zone', scope);
+      selections.business_id = options(pending, 'business_id', 'business_name');
+    }
     else if (page === 'admins') {
       if (!superAdmin) { const error = new Error('Only super admins manage administrator accounts.'); error.status = 403; throw error; }
       sections.push({ title: 'Administrator team', records: admins });

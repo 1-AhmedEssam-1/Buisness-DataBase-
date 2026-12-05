@@ -24,7 +24,7 @@ For Vercel, follow [Vercel deployment](docs/vercel-deployment.md). The website r
 - Role sessions, record ownership checks, input validation, transaction handling and form tokens for live account actions.
 - Customer/partner/rider registration and password changes. Admin accounts are created by a super admin.
 
-Open `/login` to use real features. Successful login opens `/customer`, `/partner`, `/rider` or `/admin`. Their forms call the official SQL procedures. Live reports display actual rows, not sample chart values. The original public `/preview/...` routes are retained as clearly labelled design demos; they do not change database records.
+Open `/login` to use real features. Successful login opens `/customer`, `/partner`, `/rider` or `/admin`. Their forms call the official SQL procedures. Live reports display actual rows. Old `/preview/...` bookmarks redirect to the protected real routes; public account demos are no longer rendered.
 
 Detailed file explanations and test scope are in [docs/implementation.md](docs/implementation.md).
 

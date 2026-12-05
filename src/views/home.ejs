@@ -15,7 +15,7 @@
                             class="headline-spark">✳</span></h1>
                     <p>The food you crave. The care you need. Discover the lovely little places around you, delivered
                         with a little extra heart.</p>
-                    <form class="location-search" action="/preview/customer/businesses"><span class="location-icon"><%-
+                    <form class="location-search" action="/customer/businesses"><span class="location-icon"><%-
                                 icons('pin') %></span>
                         <div><label for="neighborhood">Where should we deliver?</label><select id="neighborhood"
                                 name="zone">
@@ -60,12 +60,12 @@
                 <div class="section-heading">
                     <div><span class="eyebrow">WHAT ARE YOU IN THE MOOD FOR?</span>
                         <h2>A whole neighborhood of good.</h2>
-                    </div><a class="text-link" href="/preview/customer/businesses">Explore the neighborhood <%-
+                    </div><a class="text-link" href="/customer/businesses">Explore the neighborhood <%-
                             icons('chevron') %></a>
                 </div>
                 <div class="category-feature-grid">
                     <% [{name:'Comfort food',desc:'Big flavors. Familiar favorites.',art:'bowl',color:'peach',category:'Egyptian'},{name:'A slice of happy',desc:'Fresh out of the oven.',art:'pizza',color:'lavender',category:'Pizza'},{name:'A sweeter moment',desc:'You deserve a little treat.',art:'dessert',color:'pink',category:'Desserts'},{name:'Everyday care',desc:'Essentials, without the extra trip.',art:'care',color:'mint',category:'Pharmacy'}].forEach(item=>{ %><a
-                            href="/preview/customer/businesses?category=<%= item.category %>"
+                            href="/customer/businesses?category=<%= item.category %>"
                             class="category-feature <%= item.color %>"><img src="/images/dish-<%= item.art %>.svg"
                                 alt="">
                             <h3>
@@ -81,7 +81,7 @@
             <section class="container how-section" id="how-it-works">
                 <div class="how-intro"><span class="eyebrow">LESS EFFORT. MORE ENJOYMENT.</span>
                     <h2>Good days are<br>just a few taps away.</h2>
-                    <p>From the first craving to the last bite, we keep things simple.</p><a href="/preview/customer"
+                    <p>From the first craving to the last bite, we keep things simple.</p><a href="/customer"
                         class="button button-primary">Take a look around</a>
                 </div>
                 <div class="how-steps">
@@ -109,7 +109,7 @@
                 <h2>One neighborhood. Many possibilities.</h2>
                 <div class="role-grid">
                     <% [{role:'customer',icon:'bag',title:'Find your favorites',text:'Shop local and make everyday easier.'},{role:'partner',icon:'store',title:'Grow your business',text:'Bring what you do best to more doorsteps.'},{role:'rider',icon:'bike',title:'Keep things moving',text:'Deliver a little happiness around town.'},{role:'admin',icon:'grid',title:'Bring it all together',text:'A clear view of a thriving community.'}].forEach(item=>{ %><a class="role-card"
-                            href="/preview/<%= item.role %>"><span
+                            href="/login?role=<%= item.role %>"><span
                                 class="icon-tile <%= item.role==='partner'?'peach':item.role==='rider'?'mint':'lavender' %>"><%-
                                     icons(item.icon) %></span>
                             <h3>
@@ -117,12 +117,11 @@
                             </h3>
                             <p>
                                 <%= item.text %>
-                            </p><span class="text-link">Preview <%= item.role %> space <%- icons('chevron') %></span>
+                            </p><span class="text-link">Log in as <%= item.role %> <%- icons('chevron') %></span>
                         </a>
                         <% }) %>
                 </div>
-                <p class="preview-note">First-look design preview. Dashboard records are sample data; no purchases or
-                    account changes are made.</p>
+                <p class="preview-note">Log in to explore your neighborhood and manage your account.</p>
             </section>
         </main>
         <footer class="landing-footer container"><%- include('shared/brand') %><span>A little local goes a long

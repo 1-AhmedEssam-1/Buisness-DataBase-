@@ -10,3 +10,12 @@ BEGIN
     CREATE INDEX IX_WebSessions_Expiry ON dbo.WebSessions(expires_at);
 END;
 GO
+
+SELECT * FROM dbo.WebSessions;
+
+SELECT DB_NAME() AS CurrentDatabase;
+
+
+SELECT name
+FROM sys.tables
+WHERE name = 'WebSessions';

@@ -26,7 +26,9 @@ for (const route of routes) {
     const html = await response.text();
     assert.match(html, /<html lang="en">/);
     assert.match(html, /Dashly/);
-    if (route.startsWith("/preview/")) assert.match(html, /Design preview/);
+    if (route.startsWith('/preview/')) {
+      assert.match(response.url, /\/login\?role=/);
+    }
     const targets = [...new Set([...html.matchAll(/(?:href|src)="(\/[^"#]*)"/g)].map(match => match[1].replaceAll("&amp;", "&")))];
     for (const target of targets) {
       const linked = await fetch(base + target);
@@ -44,4 +46,18 @@ test("unknown pages return the custom 404", async () => {
 test("preview routes reject unknown roles without SQL access", async () => {
   const response = await fetch(base + "/preview/not-a-role");
   assert.equal(response.status, 404);
+});
+
+test('landing links no longer open public account previews', async () => {
+  const html = await (await fetch(base + '/')).text();
+  assert.doesNotMatch(html, /(?:href|action)="\/preview/);
+  for (const role of Object.keys(pages)) {
+    assert.match(html, new RegExp(`href="/login\\?role=${role}"`));
+    const old = await fetch(`${base}/preview/${role}`, { redirect: 'manual' });
+    assert.equal(old.status, 302);
+    assert.equal(old.headers.get('location'), `/${role}`);
+    const protectedPage = await fetch(`${base}/${role}`, { redirect: 'manual' });
+    assert.equal(protectedPage.status, 302);
+    assert.match(protectedPage.headers.get('location'), /login/);
+  }
 });
